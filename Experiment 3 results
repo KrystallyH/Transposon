@@ -1,1 +1,18 @@
 echo "# Transposon" >> README.md
+library(ggplot2)
+
+ggplot(samples,
+       aes(x = Condition,
+           y = Sample,
+           fill = Enriched)) +
+  geom_tile(color = "white") +
+  scale_fill_gradient(
+    low = "white",
+    high = "steelblue"
+  ) +
+  labs(
+    title = "Genes with >2-fold Enrichment",
+    x = "",
+    y = ""
+  ) +
+  theme_minimal(base_size = 12)
